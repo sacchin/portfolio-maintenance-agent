@@ -1,0 +1,9 @@
+[server]
+address = "127.0.0.1"  # 資産情報を扱うため、このPCからだけ接続できるようにする
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,63 @@
+{
+  "source": "MONEX MCP（架空データ）",
+  "retrievedAt": "2026-12-17T15:30:00+09:00",
+  "accountSummary": {
+    "notes": {},
+    "data": {
+      "buyingPowerInJpy": 519500,
+      "totalMarketValueInJpy": 1189500,
+      "unrealizedProfitLossInJpy": 59000
+    }
+  },
+  "positionResponses": {
+    "get-jp-stock-positions": [
+      {
+        "detailLevel": "full",
+        "pagination": {
+          "page": 1,
+          "pageSize": 15,
+          "returnedCount": 3,
+          "hasMore": false
+        },
+        "data": [
+          {
+            "accountCategory": "TOKUTEI",
+            "productName": "サンプル工業",
+            "productCode": "0001",
+            "quantity": 200,
+            "marketValueInJpy": 174000,
+            "unrealizedProfitLossInJpy": 3000,
+            "detail": {
+              "averagePriceInJpy": 855,
+              "marketPriceInJpy": 870
+            }
+          },
+          {
+            "accountCategory": "TOKUTEI",
+            "productName": "見本食品",
+            "productCode": "0002",
+            "quantity": 200,
+            "marketValueInJpy": 378000,
+            "unrealizedProfitLossInJpy": 58000,
+            "detail": {
+              "averagePriceInJpy": 1600,
+              "marketPriceInJpy": 1890
+            }
+          },
+          {
+            "accountCategory": "NISA",
+            "productName": "架空半導体",
+            "productCode": "000A",
+            "quantity": 100,
+            "marketValueInJpy": 118000,
+            "unrealizedProfitLossInJpy": -2000,
+            "detail": {
+              "averagePriceInJpy": 1200,
+              "marketPriceInJpy": 1180
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
