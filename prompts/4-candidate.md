@@ -47,7 +47,7 @@
 - `price`、`price_as_of`: 判断に使った株価と基準日
 - `expected_return_pct`、`downside_pct`: 共通ルールの計算方法で求めた値。下落する場合は負の数
 - `horizon_months`: 評価期間
-- `target_weight_pct`: 購入後に占める比率の案。上限の方針が決まっていないため仮の値とし、根拠を報告する
+- `target_weight_pct`: 購入後に占める比率の案。共通ルールの「計画の制約」に収まる範囲で決め、根拠を報告する
 - `expires_on`: 共通ルールの期限
 
 **候補から外す銘柄**: `status` を `watch` に戻し、`candidate` の項目を消す。見立てが崩れた銘柄の除外は、ユーザーに提案して了承を得てから行う。

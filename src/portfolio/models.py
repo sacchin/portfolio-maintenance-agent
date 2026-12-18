@@ -146,8 +146,10 @@ class Plan(Model):
             raise ValueError("closed_on は approved_on 以降にしてください")
         if self.decision in ("add", "replace") and not self.orders:
             raise ValueError("買い増し・入れ替えの計画には orders が必要です")
-        if self.decision in ("hold", "cash") and self.orders:
-            raise ValueError("維持・現金維持の計画には orders を書きません")
+        if self.decision == "hold" and self.orders:
+            raise ValueError("維持の計画には orders を書きません")
+        if self.decision == "cash" and any(order.side == "buy" for order in self.orders):
+            raise ValueError("現金維持の計画には買い注文を書きません")
         return self
 
 

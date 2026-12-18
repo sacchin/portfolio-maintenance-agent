@@ -1,6 +1,6 @@
 # portfolio-maintenance-agent
 
-株式ポートフォリオの銘柄リスト、投資メモ、入れ替え計画をテキストファイルで管理するためのツールです。閲覧画面、検証コマンド、AIへの依頼文からなります。入れ替え計画の依頼文は未作成です。
+株式ポートフォリオの銘柄リスト、投資メモ、入れ替え計画をテキストファイルで管理するためのツールです。閲覧画面、検証コマンド、AIへの依頼文からなります。
 
 - [運用手順](docs/workflow.md)
 - [設計](docs/design.md)
@@ -40,8 +40,9 @@ uv run python -m streamlit run src/portfolio/app.py
 | [3-update.md](prompts/3-update.md) | 月次、決算、イベント | `prompts/3-update.md を読んで、月次更新を実行して` |
 | [4-candidate.md](prompts/4-candidate.md) | 急落、購入検討価格への到達、決算 | `prompts/4-candidate.md を読んで実行して。きっかけはTOPIXの急落` |
 | [5-holdings.md](prompts/5-holdings.md) | 計画を作る直前と、売買の後 | `prompts/5-holdings.md を読んで、売買後の取得として実行して` |
+| [6-plan.md](prompts/6-plan.md) | 購入候補が出たとき、または上限を超えたとき | `prompts/6-plan.md を読んで実行して。きっかけはTOPIXの急落` |
 
-期待収益などの基準値は [common.md](prompts/common.md) にまとめています。
+期待収益や上限比率などの基準値は [common.md](prompts/common.md) にまとめています。
 
 ## 検証
 

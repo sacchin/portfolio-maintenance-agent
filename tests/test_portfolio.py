@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from portfolio.repository import MEMO_SECTIONS, ROOT, SAMPLE_DIR, load
+from portfolio.repository import MEMO_SECTIONS, PLAN_SECTIONS, ROOT, SAMPLE_DIR, load
 from portfolio.trades import load_history, match_plan
 from portfolio.validate import check, main
 
@@ -32,10 +32,18 @@ def test_sample_has_no_issues():
     assert check(load(SAMPLE_DIR), TODAY) == []
 
 
-def test_memo_prompt_uses_the_required_headings():
-    prompt = (ROOT / "prompts/2-memo.md").read_text(encoding="utf-8")
-    rows = [line.split("|")[1].strip() for line in prompt.splitlines() if line.startswith("| ")]
-    assert tuple(rows[1:]) == MEMO_SECTIONS
+@pytest.mark.parametrize(("name", "sections"), [("2-memo.md", MEMO_SECTIONS), ("6-plan.md", PLAN_SECTIONS)])
+def test_prompt_uses_the_required_headings(name, sections):
+    table = (ROOT / "prompts" / name).read_text(encoding="utf-8").split("| 見出し | 書くこと |\n")[1]
+    rows = [line.split("|")[1].strip() for line in table.split("\n\n")[0].splitlines()[1:]]
+    assert tuple(rows) == sections
+
+
+@pytest.mark.parametrize(("side", "allowed"), [("sell", True), ("buy", False)])
+def test_cash_plan_allows_only_sell_orders(folder, side, allowed):
+    order = f'orders:\n  - {{code: "0002", side: {side}, quantity: 100, account: 特定}}\n'
+    replace(folder / "plans/2026-12-01-01.md", "decision: cash\n", "decision: cash\n" + order)
+    assert (messages(folder, level="error") == []) == allowed
 
 
 def test_plan_is_compared_with_executions():
